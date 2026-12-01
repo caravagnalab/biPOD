@@ -5,7 +5,12 @@ Version: 0.1
 Authors@R: 
     person("Giovanni", "Santacatterina", , "santacatterinagiovanni@gmail.com", role = c("aut", "cre"))
 Author: Giovanni Santacatterina
-Description: biPOD does.
+Description: biPOD estimates how cell populations grow and decline from
+    longitudinal measurements of population size. It infers growth rates across
+    time intervals and can identify when those rates change. Models for mixtures
+    of treatment-sensitive and resistant cells estimate their separate dynamics,
+    helping characterise changes in population composition between treatment and
+    relapse.
 License: GPL (>= 3)
 URL: https://caravagnalab.github.io/biPOD/
 Depends: 
