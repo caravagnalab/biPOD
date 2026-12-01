@@ -142,7 +142,8 @@ get_data_for_two_pop_plot <- function(x, alpha) {
     stats::median()
 
   min_t <- min(median_t0_r, min(x$counts$time))
-  max_t <- max(median_t_end, max(x$counts$time))
+  # The single-process model has no t_end parameter. Use its observed range.
+  max_t <- max(c(median_t_end, x$counts$time), na.rm = TRUE)
 
   xs <- seq(min_t, max_t, length = 2000)
 
