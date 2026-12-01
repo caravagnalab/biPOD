@@ -327,7 +327,8 @@ find_breakpoints = function(d, avg_points_per_window, max_breakpoints, norm, n_t
 
   if (model_selection == 'LOO') {
     suppressWarnings(loo_comp <- loo::loo_compare(criterion))
-    loo_comp[,1] <- round(loo_comp[,1],1)
+    loo_comp <- as.data.frame(loo_comp)
+    loo_comp$elpd_diff <- round(loo_comp$elpd_diff, 1)
 
     loo_comp <- loo_comp %>% dplyr::as_tibble() %>%
       dplyr::mutate(model = rownames(loo_comp)) %>%
@@ -335,7 +336,7 @@ find_breakpoints = function(d, avg_points_per_window, max_breakpoints, norm, n_t
       dplyr::mutate(convergence = TRUE)
 
     loo_comp$convergence <- lapply(loo_comp$j, function(j) {
-      if (j == 0) return(TRUE)
+      if (j == 1) return(TRUE)
       all(criterion[[j]]$diagnostics$pareto_k <= 1.1)
     }) %>% unlist()
 
