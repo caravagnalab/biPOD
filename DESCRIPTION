@@ -37,6 +37,7 @@ Imports:
 Suggests: 
     cmdstanr,
     knitr,
+    ragg,
     rmarkdown
 VignetteBuilder: 
     knitr

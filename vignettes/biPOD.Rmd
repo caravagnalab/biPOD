@@ -8,14 +8,13 @@ vignette: >
 ---
 
 ```{r, include=FALSE}
-if (capabilities("cairo")) options(bitmapType = "cairo")
 knitr::opts_chunk$set(
   message = FALSE, warning = FALSE,           # hide messages/warnings by default
   fig.align = "center",                       # center all figures
   out.width = "80%",                          # shrink images a bit
   dpi = 200,                                  # crisper plots
   fig.retina = 2,                             # nicer on HiDPI screens
-  dev = "png",
+  dev = "ragg_png",
   echo = TRUE,
   collapse = TRUE,                            # console-style output
   comment = "#>"                              # prefix for outputs

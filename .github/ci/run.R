@@ -2,7 +2,10 @@ phase <- commandArgs(trailingOnly = TRUE)[[1L]]
 snapshot <- "https://packagemanager.posit.co/cran/2026-07-29"
 lockfile <- ".github/ci/linux-lock.json"
 check_args <- c("--no-manual", "--as-cran")
-Sys.setenv(CMDSTAN = file.path(getwd(), ".ci-stan", "cmdstan-2.40.0"))
+stan_version <- "2.40.0"
+stan_root <- file.path(getwd(), ".ci-stan")
+stan_path <- file.path(stan_root, paste0("cmdstan-", stan_version))
+Sys.setenv(CMDSTAN = stan_path)
 Sys.setenv(
   "_R_CHECK_CRAN_INCOMING_REMOTE_" = "false",
   NOT_CRAN = "true"
@@ -28,10 +31,14 @@ if (phase %in% c("lock", "restore")) {
   }
   pak::lockfile_install(lockfile, lib = library_dir)
 } else if (phase == "stan") {
-  path <- file.path(getwd(), ".ci-stan")
-  dir.create(path, showWarnings = FALSE)
-  cmdstanr::check_cmdstan_toolchain(fix = TRUE)
-  cmdstanr::install_cmdstan(dir = path, version = "2.40.0", cores = 2L)
+  cmdstanr::check_cmdstan_toolchain()
+  compiler <- if (.Platform$OS.type == "windows") "stanc.exe" else "stanc"
+  if (!file.exists(file.path(stan_path, "bin", compiler))) {
+    dir.create(stan_root, showWarnings = FALSE)
+    cmdstanr::install_cmdstan(dir = stan_root, version = stan_version, cores = 2L)
+  }
+  cmdstanr::set_cmdstan_path(stan_path)
+  stopifnot(as.character(cmdstanr::cmdstan_version()) == stan_version)
 } else if (phase == "check") {
   rcmdcheck::rcmdcheck(args = check_args, error_on = "warning", check_dir = "_ci-check")
 } else if (phase == "site") {
