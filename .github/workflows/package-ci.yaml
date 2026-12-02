@@ -37,8 +37,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-latest, r: release}
-          - {os: windows-latest, r: "4.4.3", rtools: "44"}
+          - os: macos-latest
+            r: release
+            cmdstanr: any::cmdstanr
+          - os: windows-latest
+            r: "4.4.3"
+            rtools: "44"
+            # CmdStanR 0.9.0 supports the standard Rtools toolchain with CmdStan 2.35+.
+            cmdstanr: stan-dev/cmdstanr@da99e2ba954658bdad63bffb738c4444c33a4e0e
     runs-on: ${{ matrix.os }}
     env:
       GITHUB_PAT: ${{ github.token }}
@@ -56,7 +62,7 @@ jobs:
           cat('options(repos = c(cmdstanr = "https://mc-stan.org/r-packages/", getOption("repos")))\n', file = "~/.Rprofile", append = TRUE)
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck, any::cmdstanr
+          extra-packages: any::rcmdcheck, ${{ matrix.cmdstanr }}
           needs: check
       - run: Rscript --vanilla .github/ci/run.R stan
       - run: Rscript --vanilla .github/ci/run.R check
