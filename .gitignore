@@ -2,3 +2,7 @@
 docs
 inst/doc
 .Rhistory
+/_site/
+/.ci-library/
+/.ci-stan/
+/_ci-check/

@@ -8,6 +8,7 @@ vignette: >
 ---
 
 ```{r, include=FALSE}
+if (capabilities("cairo")) options(bitmapType = "cairo")
 knitr::opts_chunk$set(
   message = FALSE, warning = FALSE,           # hide messages/warnings by default
   fig.align = "center",                       # center all figures

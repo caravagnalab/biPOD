@@ -133,6 +133,11 @@ get_data_for_two_pop_plot <- function(x, alpha) {
   rho_s_quantiles <- rho_quantiles %>% dplyr::filter(.data$parameter == "rho_s")
   rho_r_quantiles <- rho_quantiles %>% dplyr::filter(.data$parameter == "rho_r")
 
+  # The resistant-only model has no sensitive growth rate or population.
+  if (nrow(rho_s_quantiles) == 0L) {
+    rho_s_quantiles <- dplyr::tibble(low = 0, mid = 0, high = 0)
+  }
+
   median_t0_r <- get_parameter(fit, "t0_r", variational = x$metadata$sampling == "variational") %>%
     dplyr::pull(.data$value) %>%
     stats::median()

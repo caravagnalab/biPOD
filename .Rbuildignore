@@ -8,3 +8,7 @@
 ^vignettes/articles$
 ^\.github$
 ^codecov\.yml$
+^_site$
+^\.ci-library$
+^\.ci-stan$
+^_ci-check$

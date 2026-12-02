@@ -5,9 +5,7 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/caravagnalab/biPOD/workflows/R-CMD-check/badge.svg)](https://github.com/caravagnalab/biPOD/actions)
-[![pkgdown](https://github.com/caravagnalab/biPOD/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/caravagnalab/biPOD/actions/workflows/pkgdown.yaml)
-[![R-CMD-check](https://github.com/caravagnalab/biPOD/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/caravagnalab/biPOD/actions/workflows/R-CMD-check.yaml)
+[![Package CI](https://github.com/caravagnalab/biPOD/actions/workflows/package-ci.yaml/badge.svg)](https://github.com/caravagnalab/biPOD/actions/workflows/package-ci.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/caravagnalab/biPOD/branch/main/graph/badge.svg)](https://app.codecov.io/gh/caravagnalab/biPOD?branch=main)
 <!-- badges: end -->
